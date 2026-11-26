@@ -1,0 +1,48 @@
+// Seitenvorlagen. Jede Vorlage: id, n (Name), r (Rubriken), bl (Blöcke).
+// Block: b(typ, spalte, spaltenbreite, y_mm, hoehe_mm, optionen). Spalten zählen vom Bund aus (0–11), linke Seiten werden gespiegelt.
+// Vorlagen-Optionen: nav:0 (keine Pagina), nav:'min' (nur Pagina), top:0 (kein Kolumnentitel), light:1 (helle Schrift auf Bild), paid:1 (bezahlt), fix:1 (nicht spiegeln).
+const b=(t,c,s,y,h,o)=>Object.assign({t,c,s,y,h},o||{});
+const ED=['kurz','titel','menschen','region','weiter','ausflug','essen','gesund','familie','gesch'];
+const TPL=[
+ {id:'c-voll',n:'Vollbild-Cover',r:['cover'],nav:0,bl:[b('img',0,0,0,0,{bleed:'full',lab:'Titelbild'}),b('mast',0,12,16,44,{light:1}),b('shade',0,0,190,0,{bleed:'bottom'}),b('cl',0,7,212,52,{light:1}),b('issue',8,4,244,20,{light:1})]},
+ {id:'c-fenster',n:'Titel mit Bildfenster',r:['cover'],nav:0,bl:[b('mast',0,12,16,42),b('img',0,0,66,0,{bleed:'bottom',lab:'Titelbild'}),b('shade',0,0,190,0,{bleed:'bottom'}),b('cl',0,7,212,52,{light:1}),b('issue',8,4,244,20,{light:1})]},
+ {id:'i-reg',n:'Inhalt mit Registerführung',r:['inhalt'],bl:[b('hd',0,12,22,14,{txt:'Inhalt',pt:30}),b('toc',0,12,40,229)]},
+ {id:'e-std',n:'Editorial mit Porträt',r:['edit'],bl:[b('kk',0,9,22,6),b('hd',0,9,30,26,{pt:26}),b('img',9,3,22,40,{lab:'Porträt'}),b('lead',0,9,62,20),b('tx',0,8,88,148,{cols:2}),b('sig',0,8,240,20),b('info',8,4,88,120,{tit:'In dieser Ausgabe',lines:'auto'})]},
+ {id:'k-orte',fix:1,n:'Vier Orte, vier Meldungen',r:['kurz'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,14,{pt:24}),b('ort',0,6,50,106,{ort:'Bad Bramstedt'}),b('ort',6,6,50,106,{ort:'Boostedt'}),b('ort',0,6,163,106,{ort:'Lentföhrden'}),b('ort',6,6,163,106,{ort:'Brokstedt'})]},
+ {id:'k-liste',fix:1,n:'Meldungen + Anzeige 1/3',r:['kurz'],bl:[b('kk',0,8,22,6),b('hd',0,8,29,14,{pt:22}),b('ort',0,4,50,106,{ort:'Bad Bramstedt'}),b('ort',4,4,50,106,{ort:'Boostedt'}),b('ort',0,4,163,106,{ort:'Lentföhrden'}),b('ort',4,4,163,106,{ort:'Brokstedt'}),b('ad',8,4,22,247,{f:'1/3'})]},
+ {id:'t-voll',n:'Auftakt Vollbild',r:['titel','menschen','ausflug','gesch'],light:1,top:0,bl:[b('img',0,0,0,0,{bleed:'full'}),b('shade',0,0,165,0,{bleed:'bottom'}),b('kk',0,10,192,6,{light:1}),b('hd',0,10,200,40,{pt:40,light:1}),b('lead',0,8,244,24,{light:1})]},
+ {id:'t-geteilt',n:'Auftakt geteilt',r:['titel','menschen','region','ausflug','essen','gesch'],top:0,bl:[b('img',0,0,0,150,{bleed:'top'}),b('kk',0,12,160,6),b('hd',0,10,168,34,{pt:32}),b('lead',0,8,206,24),b('meta',8,4,208,10),b('tx',0,12,234,35,{cols:3,drop:1})]},
+ {id:'t-strecke',n:'Lesestrecke mit Zitat',r:['titel','menschen','region','gesch'],bl:[b('tx',0,8,22,247,{cols:2}),b('quote',8,4,22,72),b('img',8,4,102,90),b('cap',8,4,194,14)]},
+ {id:'t-bildinfo',n:'Bild + Infokasten',r:['titel','ausflug','gesund','region'],bl:[b('img',0,12,22,140),b('cap',0,8,164,8),b('tx',0,8,176,93,{cols:2}),b('info',8,4,176,93,{tit:'Gut zu wissen'})]},
+ {id:'t-doppelbild',n:'Zwei Bilder + Text',r:['titel','familie','gesch','essen'],bl:[b('img',0,6,22,120),b('img',6,6,22,120),b('cap',0,12,144,8),b('sub',0,12,156,10),b('tx',0,12,170,99,{cols:3})]},
+ {id:'m-portrait',n:'Porträt groß',r:['menschen'],bl:[b('img',0,7,22,175,{lab:'Porträt'}),b('kk',7,5,22,6),b('hd',7,5,30,62,{pt:26}),b('lead',7,5,98,44),b('meta',7,5,146,14),b('tx',0,12,205,64,{cols:3,drop:1})]},
+ {id:'m-zitat',n:'Zitat-Aufmacher',r:['menschen','familie'],bl:[b('kk',0,12,22,6),b('quote',0,12,30,56,{pt:24}),b('img',0,6,92,120),b('cap',0,6,214,8),b('tx',6,6,92,177,{cols:2}),b('tx',0,6,226,43,{cols:2})]},
+ {id:'m-drei',n:'Drei kurze Porträts',r:['menschen','region','familie'],bl:[0,1,2].flatMap(i=>[b('img',0,4,22+i*84,76,{lab:'Porträt'}),b('sub',4,8,22+i*84,10,{txt:'Name, Beruf, Ort'}),b('tx',4,8,35+i*84,63,{cols:2})])},
+ {id:'m-fort',n:'Fortsetzung + Anzeige 1/4',r:['menschen','titel','region','gesch','familie','gesund'],bl:[b('tx',0,12,22,116,{cols:3}),b('img',0,6,147.5,108),b('cap',0,6,258,10),b('ad',6,6,147.5,121.5,{f:'1/4'})]},
+ {id:'m-steckbrief',n:'Steckbrief mit Fragen',r:['menschen','region','familie'],bl:[b('serie',0,6,22,22),b('img',7,5,22,104,{lab:'Porträt'}),b('hd',0,7,68,36,{pt:32}),b('meta',0,7,108,8,{txt:'Text und Fotos: Name'}),b('intro',0,4,130,96),b('qa',4,8,130,96,{cols:2}),b('facts',0,6,234,35,{set:1}),b('facts',6,6,234,35,{set:2})]},
+ {id:'m-fragen',n:'Fragen, Bild am Bund',r:['menschen','region','familie'],bl:[b('img',0,5,22,128,{lab:'Porträt'}),b('serie',5,7,22,22),b('hd',5,7,52,40,{pt:30}),b('meta',5,7,94,8,{txt:'Text und Fotos: Name'}),b('intro',5,7,108,42),b('qa',0,12,160,72,{cols:3}),b('facts',0,12,240,29,{set:2,cols:2})]},
+ {id:'m-fragen-anz',n:'Fragen + Anzeige 1/4',r:['menschen','region','familie'],bl:[b('serie',0,12,22,22),b('hd',0,12,48,16,{pt:24}),b('intro',0,4,72,68),b('qa',4,8,72,68,{cols:2}),b('img',0,6,147.5,72,{lab:'Porträt'}),b('facts',0,6,226,43,{set:1}),b('ad',6,6,147.5,121.5,{f:'1/4'})]},
+ {id:'r-betrieb',n:'Betrieb vorgestellt',r:['region'],top:0,bl:[b('img',0,0,0,128,{bleed:'top'}),b('kk',0,8,138,6),b('hd',0,8,146,30,{pt:28}),b('lead',0,8,180,20),b('tx',0,8,204,65,{cols:2}),b('info',8,4,138,131,{tit:'Auf einen Blick',lines:['Inhaber','Gegründet','Mitarbeitende','Adresse','Öffnungszeiten','Web']})]},
+ {id:'r-werk',n:'Werkstatt-Bildfolge',r:['region','essen'],bl:[b('img',0,4,22,80),b('img',4,4,22,80),b('img',8,4,22,80),b('cap',0,12,104,8),b('sub',0,12,116,10),b('tx',0,8,130,139,{cols:2}),b('quote',8,4,130,70)]},
+ {id:'r-partner',n:'Partnerporträt',r:['region'],paid:1,bl:[b('plab',0,12,22,6),b('img',0,12,32,110),b('hd',0,9,150,26,{pt:24,txt:'Ein Betrieb stellt sich vor'}),b('tx',0,8,182,87,{cols:2}),b('info',8,4,182,87,{tit:'Kontakt',lines:['Adresse','Telefon','Öffnungszeiten','Web']})]},
+ {id:'r-partner2',n:'Zwei Partnerporträts',r:['region'],paid:1,bl:[b('plab',0,12,22,6)].concat([0,1].flatMap(i=>[b('img',0,5,32+i*120,110),b('sub',5,7,32+i*120,10,{txt:'Name des Betriebs'}),b('tx',5,7,46+i*120,54,{cols:2}),b('meta',5,7,104+i*120,8,{txt:'Adresse · Telefon · Web'})]))},
+ {id:'w-ort',n:'Ein Ort, drei Ideen',r:['weiter'],top:0,bl:[b('img',0,0,0,122,{bleed:'top',lab:'Der Ort heute'}),b('kk',0,12,132,6),b('hd',0,9,140,30,{pt:30,txt:'Der leere Laden am Markt'}),b('lead',0,9,174,18),b('ideen',0,12,198,71)]},
+ {id:'w-bewegung',n:'Bewegung im öffentlichen Raum',r:['weiter'],bl:[b('kk',0,12,22,6),b('hd',0,12,30,28,{pt:28,txt:'Sport für alle, mitten im Ort'}),b('img',0,7,64,116,{lab:'Platz, Park oder Brache'}),b('info',7,5,64,116,{tit:'Gibt es schon',lines:['Boulebahn am Kurpark','Bolzplatz Boostedt','Trimm-dich-Pfad','Skateanlage','Laufstrecke Osterau']}),b('tx',0,8,188,81,{cols:2}),b('quote',8,4,188,60)]},
+ {id:'w-wunsch',n:'Wunschzettel der Leser',r:['weiter'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,26,{pt:28,txt:'Was fehlt Ihnen hier?'}),b('lead',0,8,58,20),b('wunsch',0,12,84,132),b('frage',0,12,222,47)]},
+ {id:'w-tracker',n:'Was ist daraus geworden?',r:['weiter'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,16,{pt:26,txt:'Was ist daraus geworden?'}),b('tracker',0,12,52,104),b('antwort',0,6,166,103),b('info',6,6,166,103,{tit:'Wer hilft weiter',lines:['Wirtschaftsförderung','Ehrenamtsbörse','Förderprogramme','Vereine suchen Mitstreiter','Ansprechpartner im Amt']})]},
+ {id:'a-tour',n:'Tour mit Karte',r:['ausflug'],bl:[b('kk',0,12,22,6),b('hd',0,12,30,28,{pt:28}),b('img',0,7,64,130,{lab:'Karte / Route'}),b('info',7,5,64,130,{tit:'Tourdaten',lines:['Länge','Dauer','Start & Ziel','Einkehr','Mit Kinderwagen?']}),b('tx',0,12,202,67,{cols:3})]},
+ {id:'e-rezept',n:'Rezeptseite',r:['essen'],bl:[b('img',0,12,22,110),b('kk',0,12,140,6),b('hd',0,12,148,20,{pt:26}),b('info',0,4,174,95,{tit:'Zutaten für 4',lines:['500 g …','2 Zwiebeln','1 EL …','Salz, Pfeffer','…']}),b('tx',4,8,174,95,{cols:2,steps:1})]},
+ {id:'tm-liste',fix:1,n:'Terminkalender 2-spaltig',r:['termine'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,14,{pt:24}),b('cal',0,6,52,217),b('cal',6,6,52,217,{off:7})]},
+ {id:'tm-anz',fix:1,n:'Termine + Anzeige 1/4',r:['termine'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,14,{pt:24}),b('cal',0,6,52,217),b('cal',6,6,52,90,{off:7}),b('ad',6,6,147.5,121.5,{f:'1/4'})]},
+ {id:'g-karten',n:'Kärtchen 3 × 6',r:['gutes'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,14,{pt:24}),b('cards',0,12,52,217,{cols:3,rows:6})]},
+ {id:'g-karten2',n:'Kärtchen 2 × 5',r:['gutes'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,14,{pt:24}),b('cards',0,12,52,217,{cols:2,rows:5})]},
+ {id:'s-u3',n:'Rätsel, Vorschau, Impressum',r:['schluss'],bl:[b('sub',0,6,22,10,{txt:'Rätsel'}),b('raetsel',0,6,34,112),b('sub',6,6,22,10,{txt:'In der nächsten Ausgabe'}),b('img',6,6,34,70,{lab:'Vorschau'}),b('tx',6,6,108,38,{cols:1}),b('impr',0,12,160,109)]},
+ {id:'a-11',n:'Anzeige 1/1 randabfallend',r:['anz'],nav:0,bl:[b('ad',0,0,0,0,{bleed:'full',f:'1/1'})]},
+ {id:'a-12',n:'2 × Anzeige 1/2 quer',r:['anz'],nav:'min',bl:[b('ad',0,12,22,121.5,{f:'1/2'}),b('ad',0,12,147.5,121.5,{f:'1/2'})]},
+ {id:'a-14',n:'4 × Anzeige 1/4',r:['anz'],nav:'min',bl:[b('ad',0,6,22,121.5,{f:'1/4'}),b('ad',6,6,22,121.5,{f:'1/4'}),b('ad',0,6,147.5,121.5,{f:'1/4'}),b('ad',6,6,147.5,121.5,{f:'1/4'})]},
+ {id:'x-text3',n:'Lesestrecke 3-spaltig',r:ED,bl:[b('sub',0,12,22,10),b('tx',0,12,36,150,{cols:3}),b('img',0,8,192,77),b('cap',8,4,192,20)]},
+ {id:'x-bildtext',n:'Halbe Seite Bild + Text',r:ED,bl:[b('img',0,12,22,121.5),b('cap',0,12,145.5,8),b('tx',0,12,157,112,{cols:3})]},
+ {id:'x-anz13',n:'Text + Anzeige 1/3 hoch',r:ED.concat(['termine']),bl:[b('sub',0,8,22,10),b('tx',0,8,36,233,{cols:2}),b('ad',8,4,22,247,{f:'1/3'})]},
+ {id:'x-anz12',n:'Text + Anzeige 1/2 quer',r:ED,bl:[b('sub',0,12,22,10),b('tx',0,12,36,104,{cols:3}),b('ad',0,12,147.5,121.5,{f:'1/2'})]}
+];
+const TP=Object.fromEntries(TPL.map(t=>[t.id,t]));
