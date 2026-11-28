@@ -8,4 +8,6 @@ const R={
  gesund:{n:'Gesundheit & Wohlbefinden',c:'#4f8f8a',tab:7},familie:{n:'Familie & Vereine',c:'#c29a1e',tab:8},gesch:{n:'Geschichte & Geschichten',c:'#6e5a47',tab:9},
  termine:{n:'Termine',c:'#2f3b5e',tab:10},gutes:{n:'Gutes von hier',c:'#6b7f2e',tab:11},anz:{n:'Anzeige',c:'#9a9385'},schluss:{n:'Rätsel & Impressum (U3)',c:'#3b3a36'}
 };
+// Kapitel: fassen Rubriken für die Inhalts-Doppelseite zusammen
+const KAP=[['Hier & jetzt',['kurz','titel']],['Menschen & Macher',['menschen','region','weiter']],['Draußen & genießen',['ausflug','essen','gesund']],['Miteinander',['familie','gesch','termine','gutes']]];
 const TABR=Object.keys(R).filter(r=>R[r].tab!=null).sort((a,b)=>R[a].tab-R[b].tab);

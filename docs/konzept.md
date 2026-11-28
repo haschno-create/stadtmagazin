@@ -46,10 +46,9 @@ Dazu: Cover (U1), Inhalt, Editorial, ganzseitige Anzeigen, U3 mit Rätsel, Vorsc
 |---|---|
 | U1 | Cover |
 | U2 | Anzeige 1/1 |
-| 3 | Inhalt mit Registerführung |
-| 4 | Editorial |
-| 5–6 | Kurz & gut |
-| 7 | Anzeige |
+| 3 | Editorial |
+| 4–5 | Inhalt als Doppelseite, gegliedert in Kapitel |
+| 6–7 | Kurz & gut |
 | 8–15 | Titelthema (8 Seiten) |
 | 16 | Anzeige |
 | 17–22 | Menschen von hier |
@@ -69,7 +68,21 @@ Dazu: Cover (U1), Inhalt, Editorial, ganzseitige Anzeigen, U3 mit Rätsel, Vorsc
 | U3 | Rätsel, Vorschau, Impressum |
 | U4 | Anzeige 1/1 |
 
-Werbeanteil im Standardplan: rund 18 von 68 Seiten ≈ **26,5 %** (Ziel: höchstens 30 %).
+Werbeanteil im Standardplan: rund 17 von 68 Seiten = **25 %** (Ziel: höchstens 30 %).
+
+## Kapitel
+Die Rubriken sind für das Inhaltsverzeichnis in vier Kapitel gegliedert (`KAP` in `planer/js/config.js`):
+
+| Kapitel | Rubriken |
+|---|---|
+| Hier & jetzt | Kurz & gut, Titelthema |
+| Menschen & Macher | Menschen von hier, Gemacht in der Region, Da geht noch was |
+| Draußen & genießen | Ausflug & Natur, Essen & Trinken, Gesundheit & Wohlbefinden |
+| Miteinander | Familie & Vereine, Geschichte & Geschichten, Termine, Gutes von hier |
+| Immer dabei | Editorial, Rätsel, Vorschau, Impressum |
+
+Die Inhalts-Doppelseite zeigt Bilder aus dem Heft mit großer Seitenzahl, die Kapitel mit kräftigem Titel
+und darunter je Rubrik: Seitenzahl in Rubrikfarbe, Rubrikname, Anreißer. Inspiriert von PAGE (siehe `referenzen/`).
 
 ## Anzeigen
 - Formate: **1/1** (randabfallend), **1/2 quer**, **1/3 hoch**, **1/4**, **Kärtchen** im Verzeichnis „Gutes von hier“

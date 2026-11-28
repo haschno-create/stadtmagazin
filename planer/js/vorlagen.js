@@ -6,6 +6,8 @@ const ED=['kurz','titel','menschen','region','weiter','ausflug','essen','gesund'
 const TPL=[
  {id:'c-voll',n:'Vollbild-Cover',r:['cover'],nav:0,bl:[b('img',0,0,0,0,{bleed:'full',lab:'Titelbild'}),b('mast',0,12,16,44,{light:1}),b('shade',0,0,190,0,{bleed:'bottom'}),b('cl',0,7,212,52,{light:1}),b('issue',8,4,244,20,{light:1})]},
  {id:'c-fenster',n:'Titel mit Bildfenster',r:['cover'],nav:0,bl:[b('mast',0,12,16,42),b('img',0,0,66,0,{bleed:'bottom',lab:'Titelbild'}),b('shade',0,0,190,0,{bleed:'bottom'}),b('cl',0,7,212,52,{light:1}),b('issue',8,4,244,20,{light:1})]},
+ {id:'i-dop-l',fix:1,top:0,n:'Inhalt-Doppelseite, links',r:['inhalt'],bl:[b('bildnr',0,0,0,128,{bleed:'top',r:'titel'}),b('ihead',0,12,138,14),b('kap',0,6,160,109,{k:0}),b('kap',6,6,160,109,{k:1})]},
+ {id:'i-dop-r',fix:1,top:0,n:'Inhalt-Doppelseite, rechts',r:['inhalt'],bl:[b('kap',0,6,22,94,{k:2}),b('kap',6,6,22,94,{k:3}),b('bildnr',0,8,124,145,{r:'ausflug'}),b('std',8,4,124,58)]},
  {id:'i-reg',n:'Inhalt mit Registerführung',r:['inhalt'],bl:[b('hd',0,12,22,14,{txt:'Inhalt',pt:30}),b('toc',0,12,40,229)]},
  {id:'e-std',n:'Editorial mit Porträt',r:['edit'],bl:[b('kk',0,9,22,6),b('hd',0,9,30,26,{pt:26}),b('img',9,3,22,40,{lab:'Porträt'}),b('lead',0,9,62,20),b('tx',0,8,88,148,{cols:2}),b('sig',0,8,240,20),b('info',8,4,88,120,{tit:'In dieser Ausgabe',lines:'auto'})]},
  {id:'k-orte',fix:1,n:'Vier Orte, vier Meldungen',r:['kurz'],bl:[b('kk',0,12,22,6),b('hd',0,12,29,14,{pt:24}),b('ort',0,6,50,106,{ort:'Bad Bramstedt'}),b('ort',6,6,50,106,{ort:'Boostedt'}),b('ort',0,6,163,106,{ort:'Lentföhrden'}),b('ort',6,6,163,106,{ort:'Brokstedt'})]},

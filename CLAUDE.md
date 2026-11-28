@@ -29,7 +29,7 @@ Klassische `<script>`-Dateien teilen sich den globalen Bereich – Reihenfolge i
 
 | Datei | Inhalt |
 |---|---|
-| `planer/js/config.js` | Seitenmaße, Ränder, 12-Spalten-Raster, Rubriken mit Farben und Registerposition (`tab`) |
+| `planer/js/config.js` | Seitenmaße, Ränder, 12-Spalten-Raster, Rubriken mit Farben und Registerposition (`tab`), Kapitel (`KAP`) |
 | `planer/js/inhalte.js` | Platzhalter-Texte, Termine, Faktenkästen (nur Beispiele) |
 | `planer/js/vorlagen.js` | Alle Seitenvorlagen (`TPL`) |
 | `planer/js/plan.js` | Standard-Heftplan (`RUNS`, `SEQ`), Speichern im Browser (`KEY`) |
@@ -43,7 +43,7 @@ Klassische `<script>`-Dateien teilen sich den globalen Bereich – Reihenfolge i
   auf linken Seiten wird automatisch gespiegelt (außer Vorlage hat `fix:1`). Randabfallend: `bleed:'full'|'top'|'bottom'`.
 - Neuer Blocktyp = neuer Eintrag in `REN` mit **zwei Darstellungen**: voll (`k.mini=false`) und Miniatur (`k.mini=true`, nur Flächen/Streifen).
 - Jede Rubrik sollte **3–5 eigene Vorlagen** haben, zusätzlich gelten die allgemeinen `x-…`-Vorlagen (Liste `ED`).
-- Neue Rubrik: in `R` (config.js) mit Farbe und `tab`, Beispieltexte in `S`, Vorlagen, `RUNS`/`SEQ` anpassen.
+- Neue Rubrik: in `R` (config.js) mit Farbe und `tab`, einem Kapitel in `KAP` zuordnen, Beispieltexte in `S`, Vorlagen, `RUNS`/`SEQ` anpassen.
   Gesamtseitenzahl muss **68** bleiben (oder bewusst geändert werden; U1–U4 hängen an 1, 2, 67, 68).
 - Wird der Standardplan geändert, `KEY` in `plan.js` hochzählen (sonst sehen Nutzer den alten, gespeicherten Plan).
 - Nutzereingaben immer über `esc()` ausgeben.
